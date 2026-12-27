@@ -1,0 +1,195 @@
+\section{Realizing a list of observations at low initial cost}\label{sec:prefix}
+
+Our lower bound has two tasks. The first is to specify observations that
+can be made cheaply even if the rule takes very long steps. The second is
+to end with a large true gradient while keeping those observations exact.
+This section deals with the first task.
+
+\topic{Coordinates}
+All examples have minimum zero and use sums on orthogonal blocks.
+For $u>0$ our scalar function is
+\[
+ H_u(x)=\tfrac12[x]_+^2-\tfrac12[x-u]_+^2,\qquad
+ H_u'(x)=\min(u,[x]_+).
+\]
+A coordinate is saturated when its position is at least its cap $u$.
+A flat coordinate with zero function can carry a report component
+without contributing to the inner product in~\eqref{eq:ball}.
+The other building block is the radial function on a plane
+\[
+ U(z)=
+ \begin{cases}
+ \norm z^2/2 & \norm z\le r,\\
+ r\norm z-r^2/2 & \norm z>r,
+ \end{cases}
+ \qquad r=\sqrt2 .
+\]
+Its gradient is projection onto the radius-$r$ ball. These functions
+are convex with $1$-Lipschitz gradients, as is their sum on orthogonal
+blocks.
+
+\begin{lemma}[Cost of a prefix]\label{lem:prefix}
+Use a saturated coordinate of cap $b\ge2$, the plane starting at
+radius $r$, and a flat coordinate. Further coordinates of total
+squared gradient at most $E$ may be held fixed. Put
+\[
+ C=b^2+2+E,\qquad P=pC,\qquad K_b=\frac{2b}{2b-1},\qquad
+ w(h)=\min(1,4h).
+\]
+For any finite list of steps $h_i\ge0$ and desired report norms
+$16P\le t_i\le1$ there are admissible reports with these norms.
+They preserve the saturation of the first coordinate and the plane.
+The first component $v_i$ of each report is nonnegative and satisfies
+\begin{equation}\label{eq:cost}
+ 2b h_i v_i\le K_b w(h_i)
+ \left(\frac{t_i^2}4+4P+\frac{4P^2}{t_i^2}\right).
+\end{equation}
+Twice the initial value in the first coordinate is
+$b^2+2b\sum_i h_i v_i$. At each step of length at least two the
+flat component has magnitude at least $t_i/2$.
+\end{lemma}
+\begin{proof}
+Drop the index and write $z=R e$ with $R\ge r$, $\norm e=1$.
+The plane gradient is $r e$. All further coordinates get zero reports.
+The first coordinate starts at $b+\sum_i h_i v_i$.
+
+\topic{For $h<4(1+P/t^2)$}
+Put $a=\min(1,h)$ and
+\[
+ v=\frac{(1-a)t^2+P}{2b-1},\qquad s=t^2-v^2,\qquad
+ \kappa=\begin{cases}1& h<2,\\ 1/2& h\ge2.\end{cases}
+\]
+Then $0\le v\le2t/3$. Choose a plane report $u$ with
+$\norm u^2=\kappa s$ and $2\ip{r e}u=a s$. This is possible since
+$a^2s\le1\le4r^2\kappa$. Give the flat coordinate magnitude
+$\sqrt{(1-\kappa)s}$. When $h\ge2$ this is at least $t/2$.
+Because $av^2\le v$,
+\[
+ 2\ip gy=2bv+a(t^2-v^2)\ge(2b-1)v+at^2=t^2+P\ge t^2+p\norm g^2 .
+\]
+The new plane radius satisfies
+$R'^2=R^2+hs(h\kappa-aR/r)$. If it decreases then
+$ha s/r\le a^2sR/(\kappa r^2)\le R$. Hence
+\[
+ R'^2-r^2=(R-r)(R+r-ha s/r)+hs(h\kappa-a)\ge0,
+\]
+using $h\kappa\ge a$. Finally $4h(1-h)_+\le w(h)$ and
+$h\le 4 w(h)(1+P/t^2)$ give~\eqref{eq:cost}.
+
+\topic{For $h\ge4(1+P/t^2)$}
+Set $v=0$, give the flat coordinate magnitude $t/\sqrt2$, and choose
+$\norm u^2=t^2/2$, $2\ip{re}u=t^2+P$. A perpendicular component
+exists since $t+P/t\le17/16$. This gives~\eqref{eq:ball} immediately and
+the cost is zero. Now
+\[
+ R'^2=R^2+h^2t^2/2-(hR/r)(t^2+P).
+\]
+If the radius decreases, then $R/r>h/[2(1+P/t^2)]\ge2$. Completing
+the square in $h$ gives
+$R'^2\ge R^2[1-(t+P/t)^2/4]\ge R^2/2\ge r^2$.
+This proves the invariant for arbitrarily long steps.
+\end{proof}
+
+\subsection{Choosing a sequence before constructing the function}\label{sec:simulate}
+Fix $E\ge1$ and $0<\alpha\le1$. These are constants and will not depend
+on the horizon. For all sufficiently small $p$, uniformly in
+$1\le\rho\le\infty$, set
+\begin{align}
+ A&=32(6+E)/\alpha^3,\quad q_0=\max\{(Ap)^2,1/\rho\},\quad
+ l_0=1-\tfrac{4\alpha}9 q_0^{1/8},\nonumber\\
+ c&=l_0+\log(1/q_0)-4\alpha(1-q_0^{1/8}).\label{eq:coefficient}
+\end{align}
+Use the convention $1/\infty=0$. Define a nondecreasing continuous
+profile $q$ on $[0,c]$ by $q(s)=q_0$ until $s=l_0$, and then by
+inverting the relation
+\begin{equation}\label{eq:profile}
+ s=l_0+\log(q/q_0)-4\alpha(q^{1/8}-q_0^{1/8}),\qquad q_0\le q\le1 .
+\end{equation}
+The derivative with respect to $q$ is $(1-\alpha q^{1/8}/2)/q$.
+This includes the constant profile for $\rho=1$.
+
+Fix $0<\lambda\le\min(1,c/n)$. We will use a numerical upper bound
+$\bar D>0$ on twice the starting cost, specified \emph{before} the
+simulation. Let $d_0>0$ be the lower endpoint of the promised interval
+for $D$ if any, and take $d_0=1$ for a rule with no promise.
+At index $i$ evaluate
+\begin{equation}\label{eq:sim}
+ s_i=\lambda\sum_{j<i}w(h_j),\qquad q_i=q(s_i).
+\end{equation}
+Feed the rule the squared norm $Q_i=d_0 q_i/(\bar D q_0)$.
+This uses only past steps, and $s_n\le c$ even without a length budget.
+After all decisions have been made put
+\begin{equation}\label{eq:norms}
+ q_*=q_n,\qquad x=q_*^{1/8},\qquad b=\frac2{\alpha x},\qquad
+ t_i=\sqrt{q_i/q_*}.
+\end{equation}
+For the moment we realize the normalized norms $t_i$. A report vector
+may use the simulated $h_i$ since the latter depends only on norms.
+
+\begin{lemma}[Total charge]\label{lem:charge}
+For the profile in~\eqref{eq:profile}, $16P\le t_i\le1$ holds with
+the parameters of Lemma~\ref{lem:prefix}. Furthermore,
+\begin{equation}\label{eq:charge}
+ t_i\ge\exp\left(-\lambda\sum_{j\ge i}w(h_j)\right),\qquad
+ 2b\sum_{\rm prefix} h_i v_i\le\frac1{4\lambda}
+\end{equation}
+for any initial segment realized by that lemma.
+\end{lemma}
+\begin{proof}
+With $D_1=6+E$, one has $C\le D_1/(\alpha^2 x^2)$, so
+\[
+ \frac{P}{t_i}\le\frac{D_1 x^2}{\alpha^2 A}\le1/32,\qquad
+ \frac P x\le\frac{D_1 p^{1/4}}{\alpha^2 A^{3/4}},\qquad
+ b^2\le\frac4{\alpha^2\sqrt{Ap}}.
+\]
+Thus $16cP\le\alpha x/16$ for all sufficiently small $p$, uniformly
+in $\rho$. The first inequality of~\eqref{eq:charge} follows from
+$d\log q/ds\le2$ on both pieces.
+
+For the increasing function $q$, a left sum and a change of variable give
+\begin{equation}\label{eq:left}
+ \lambda\sum_{i<n}w(h_i)t_i^2\le\frac1{q_*}\int_0^{s_n}q(s)\,ds
+ \le1-\frac{4\alpha}9 x.
+\end{equation}
+Indeed the initial constant segment contributes at most $l_0 q_0$.
+On the rising segment the antiderivative in the variable $q$ is
+$q-(4\alpha/9)q^{9/8}$. For the decreasing function $1/q$, the excess
+of a left sum over the integral is at most the mesh width times the
+total decrease. Therefore
+\begin{equation}\label{eq:right}
+ \lambda\sum_{i<n}\frac{w(h_i)}{t_i^2}
+ \le q_*\left(\frac{l_0}{q_0}+\int_{q_0}^{q_*}\frac{dq}{q^2}
+                  +\frac{\lambda}{q_0}\right)
+ \le\frac{3q_*}{q_0}.
+\end{equation}
+Since $P^2 q_*/q_0\le\alpha^2 x^4/1024$, summing~\eqref{eq:cost}
+and using $s_n\le c$ now yields
+\[
+ \frac{4\lambda}{K_b}\,2b\sum_{\rm prefix}h_iv_i
+ \le 1-\frac{4\alpha}9x+16cP+\frac{48P^2 q_*}{q_0}
+ \le 1-\frac{\alpha x}4=\frac1{K_b}.
+\]
+The difference in~\eqref{eq:left} pays for the two extra terms in
+the prefix estimate. This is why we slightly reduce the logarithmic
+length in~\eqref{eq:profile}.
+\end{proof}
+
+\topic{Exact scale and replay}
+We will reserve one unit of $E$ for a fixed extra coordinate throughout.
+Suppose a construction with normalized reports costs $D'\le\bar D$ and
+leaves this allowance unused. To add $m=\bar D-D'>0$ to twice its initial
+value, take a coordinate of cap $u=\min(1,\sqrt m)$ at $(m+u^2)/(2u)$
+and always report zero there. Its squared gradient is at most one.
+For $m=0$ use no extra coordinate. Thus the initial gap uses the actual
+minimum and is exact. Set
+\[
+ \zeta^2=\frac{d_0 q_*}{\bar D q_0},\qquad
+ \tilde f(z)=\zeta^2 f(z/\zeta),\qquad
+ \tilde x_i=\zeta x_i,\qquad \tilde y_i=\zeta y_i .
+\]
+The new squared reports are exactly $Q_i$, and
+$D=d_0 q_*/q_0\in[d_0,\rho d_0]$ when a promise is required.
+Every step is therefore reproduced by induction on the history,
+without requiring scale invariance or continuity of the rule.
+The score is unchanged. All bounds on starting costs below are in the
+normalized coordinates, before this dilation.

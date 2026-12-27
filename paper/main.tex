@@ -1,0 +1,198 @@
+\documentclass[11pt,a4paper]{article}
+\input{../eureka.tex}
+\newcommand{\shorttitle}{Norm feedback under relative gradient error}
+\newcommand{\seriesname}{Optimization IV}
+\newcommand{\grad}{\nabla}
+\newcommand{\e}{\mathrm e}
+\hypersetup{pdftitle={The price of missing the initial gap in gradient descent with norm feedback}}
+\begin{document}
+\paperheading{SMOOTH CONVEX OPTIMIZATION}{The price of missing the initial gap in\\gradient descent with norm feedback}
+\begin{summary}
+We study the last true squared gradient when each scalar step depends
+on the history of reported gradient norms. The oracle may err by a
+fraction $\delta$ of the true norm. Write $\epsilon=1-\delta$. Normalize
+by twice the smoothness constant times the initial objective gap.
+If the gap is known within a factor $\rho$, set
+$\Lambda=1+\min\{\log\rho,2\log(1/\epsilon)\}$, allowing $\rho=\infty$.
+We show that the deterministic minimax score has order
+$\min\{1,\Lambda/(n\epsilon^2)\}$ under a total normalized length budget
+of $n$. As $\epsilon\downarrow0$ and $n\epsilon^2/\Lambda\to\infty$, its
+leading term is $4\Lambda/(n\epsilon^2)$, even if arbitrary nonnegative
+steps are allowed. At the two endpoints, knowing the exact gap and
+knowing no scale, the leading numerators are $4$ and
+$8\log(1/\epsilon)$. The upper bound uses a stopping test with an
+accumulating threshold. The lower bound realizes a sequence of prescribed
+norms by a planar motion followed by a path of increasing gradient norm.
+Private random stopping has a different rate in expectation.
+\end{summary}
+
+\section{How much is an initial scale worth?}
+A small reported gradient may indicate a flat region or simply a large
+underestimate. A rule can wait for an even smaller report, but it must
+decide when to stop without returning to an earlier iterate. The
+information available at the start changes the cost of this decision.
+
+\topic{Model}
+Let $f$ be convex with $L$-Lipschitz gradient on a finite-dimensional
+Euclidean space, $L>0$. Let $f_*$ be a global lower bound, strictly less
+than $f(x_0)$. In normalized units divide the function, the lower bound
+and the gradient reports by $L$. We henceforth write $L=1$. The dynamics
+and score are
+\begin{align}
+ g_i&=\nabla f(x_i),\qquad \norm{y_i-g_i}\le\delta\norm{g_i},\qquad
+ x_{i+1}=x_i-h_i y_i,\quad 0\le i<n,\label{eq:dyn}\\
+ G_i&=\norm{g_i}^2,\qquad Q_i=\norm{y_i}^2,\qquad
+ D=2(f(x_0)-f_*),\qquad \text{score}=G_n/D.\label{eq:score}
+\end{align}
+In original units the step multiplier is $h_i/L$ and the score is $\norm{\nabla f(x_n)}^2/[2L(f(x_0)-f_*)]$.
+Put $n\ge1$, $0\le\delta<1$ and
+\[
+ \epsilon=1-\delta,\qquad d=1+\delta,\qquad p=1-\delta^2=\epsilon d .
+\]
+
+A deterministic rule chooses each finite $h_i\ge0$ from
+$(Q_0,\ldots,Q_i)$ and the public parameters $n,\delta,L$. The maps are
+defined on every nonnegative history.
+Optionally the rule receives $d_0>0$ and $1\le\rho<\infty$ with
+$D\in[d_0,\rho d_0]$. We use $\rho=\infty$ for no information on $D$.
+Reports determine the update direction, but the scalar rule has no
+access to their directions, to iterates, function values or $f_*$ separately.
+The required output is $x_n$. Steps of length zero are permitted.
+
+\topic{Minimax values}
+Let $A_n(\delta,\rho)$ be the infimum over rules with
+$\sum_{i<n}h_i\le n$ on every transcript of the supremum of~\eqref{eq:score}
+over instances, starts, promised intervals if applicable, and admissible
+reports. Dimension may vary. The lower constructions can be padded with zero
+coordinates to a dimension fixed before the simulation. Let $A_n^\infty(\delta,\rho)$ denote the
+same quantity without a length budget. A superscript $\infty$ removes
+the budget and a second argument $\infty$ removes scale information.
+All logarithms are natural. Define
+\[
+ \Lambda=\Lambda(\delta,\rho)=1+\min\{\log\rho,\,2\log(1/\epsilon)\}.
+\]
+
+\begin{theorem}[Uniform order]\label{thm:order}
+There are absolute constants in
+\begin{equation}\label{eq:order}
+ A_n(\delta,\rho)\asymp
+ \min\left\{1,\frac{\Lambda}{n\epsilon^2}\right\}.
+\end{equation}
+The same comparison holds for $A_n^\infty$ for all $\delta$ sufficiently
+close to one, uniformly in $n$ and $\rho$.
+\end{theorem}
+
+\begin{theorem}[Joint leading term]\label{thm:lead}
+For $A=A_n$ or $A_n^\infty$, if $\epsilon\downarrow0$ and
+$n\epsilon^2/\Lambda\to\infty$, then
+\begin{equation}\label{eq:lead}
+ \frac{n\epsilon^2 A(\delta,\rho)}{\Lambda}\longrightarrow 4 .
+\end{equation}
+The interval factor may vary arbitrarily, including $\rho=1$ or $\infty$.
+The lower bounds hold with an attained minimum in place of $f_*$.
+\end{theorem}
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Information about $D$ & $\rho$ & Leading term for $n\epsilon^2 A$\\
+\midrule
+Exact & $1$ & $4$\\
+Within a factor of ten & $10$ & $4(1+\log 10)$\\
+Within a factor of $\epsilon^{-1}$ & $\epsilon^{-1}$ & $4\log(1/\epsilon)$\\
+No scale & $\infty$ & $8\log(1/\epsilon)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The table concerns a joint limit. For example, when
+$\rho=\epsilon^{-1}$ the omitted additive constant is negligible in
+relative terms. For a fixed error level the leading constant as
+$n\to\infty$ is a different question.
+
+\begin{theorem}[Private stopping]\label{thm:random}
+Under the budget, allow private randomness and measure the expected
+score. Take measurable rules and oracles. The instance and oracle tape are
+independent of the private seed. The oracle may use past actions but
+cannot see the seed or future decisions.
+For every amount of initial information the minimax value $A_n^{\rm rand}$
+obeys
+\begin{equation}\label{eq:rand}
+ \frac1{1+2n\epsilon}\le A_n^{\rm rand}\le\frac1{1+np}.
+\end{equation}
+Thus $A_n^{\rm rand}\sim (1+2n\epsilon)^{-1}$ as $\delta\uparrow1$
+uniformly over all horizons. A random list selected before the first
+query suffices for the upper bound.
+\end{theorem}
+
+\begin{proof}
+The lower example is a one-dimensional function with derivative
+$\min\{1,\max\{0,x\}\}$, minimum zero and start $1+n\epsilon$. Report
+$\epsilon$ at every step. The budget keeps all iterates on the part
+with derivative one and $D=1+2n\epsilon$. This example works even if
+$D$ is given exactly, and may be dilated to any desired gap.
+
+For the upper bound consider the uninterrupted trajectory of $n$ unit
+steps. The error ball and smoothness imply $2(f_i-f_{i+1})\ge pG_i$,
+where $f_i=f(x_i)$, and $G_n\le2(f_n-f_*)$. Thus
+$p\sum_{i<n}G_i+G_n\le D$. Choose a private $J$ with weight $p$
+on each index $0,\dots,n-1$ and weight one on $n$, normalized by
+$1+np$. Take $J$ unit steps followed by zeros. Conditional on the
+oracle's random tape, the path to $x_J$ agrees with the corresponding
+prefix of the uninterrupted path. Taking the weighted mean proves the
+upper bound. The ratio of the two bounds is at most $2/d$.
+\end{proof}
+
+\subsection{Relation to prior work and proof outline}
+Fakhry~\cite[Theorem 1 and Section 1.1]{fakhry} gave a separation between
+prescribed lists and feedback under the same length budget and unknown
+gap. In our notation the feedback bounds there, for $n\ge2$, are
+\[
+ \frac1{1+2n}\le A_n(\delta,\infty)\le\frac{6d^2}{n\epsilon^6}.
+\]
+The paper asks for the optimal feedback constant. Our results determine
+the simultaneous high-error and large-horizon behavior, including the
+coefficient 8 when the gap is unknown. They leave the exact constant
+at each fixed error level open. The prescribed-list exponent and a
+comparison of different scores with common initial bounds appear in
+the companion work~\cite{companion}. In that problem, making the gap
+an upper bound and changing the denominator can change what the scalar
+rule learns.
+
+Vernimmen and Glineur~\cite{vg,empirical} analyze relative errors using
+performance estimation. Zhao~\cite{zhao} treats the one-step extremal
+problem. The constant-step best-gradient criterion in~\cite{ep} also
+differs from the mandatory last point here. Adaptive methods with
+access to exact objective values~\cite{vasin} can use backtracking.
+Divilkovskiy~\cite{div} studies adaptive and randomized descent for
+exact gradients. Our lower bounds concern only the information in
+the specified norm history, and allow adversarial errors.
+
+The upper rules compare a report to past cumulative squared norms.
+For a lower bound one can feed any deterministic rule a synthetic history
+and read off its step lengths. The difficulty is to realize \emph{exactly}
+that history on one smooth convex function, at small initial cost and
+with a large final gradient. A plane absorbs arbitrarily large steps.
+An increasing profile of observations prices the missing information.
+A family of capped coordinates then amplifies the true gradient near
+the end. We make this path finite by exact quadrature. The final
+construction also permits an exact initial gap.
+
+\input{upper}
+\input{prefix}
+\input{ramp}
+\input{lower}
+\input{limits}
+\input{fixed}
+\input{checks}
+\begin{thebibliography}{12}\small
+\bibitem{div} M. Divilkovskiy. Adaptive Gradient Descent Breaks the Silver Rate. \arxiv{2612.38130}.
+\bibitem{ep} Evidence Press. Inexact gradients. The exact worst case and the best step. \href{https://evidencepress.org/releases/relatively-inexact-gradient-descent-exact-worst-case/}{Research release}, 20 December 2026, version 0.1.0-candidate.
+\bibitem{fakhry} M. Fakhry. Adaptive Stepsizes Provably Outperform Predetermined Schedules in Relatively Inexact Gradient Descent. \href{https://hexagonmath.org/pdf/2612.07570v1}{Hexagon 2612.07570v1}, 25 December 2026. \href{https://aixiv.online/abs/2612.10531}{Index record}.
+\bibitem{vasin} A. Vasin, A. Tyurin and A. Gasnikov. Adaptive First-Order Methods with Composite Gradient Error. \arxiv{2610.24863}.
+\bibitem{vg} P. Vernimmen and F. Glineur. Worst-case convergence analysis of relatively inexact gradient descent on smooth convex functions. \arxiv{2506.17145}.
+\bibitem{empirical} P. Vernimmen and F. Glineur. Empirical and computer-aided robustness analysis of long-step and accelerated methods in smooth convex optimization. \arxiv{2506.09730}.
+\bibitem{zhao} J. Zhao. A Two-Dimensional Extremizer for Relatively Inexact Gradient Descent. \arxiv{2610.00156}.
+\bibitem{companion} \href{https://github.com/vivilfollow925925-bit/relative-error-feedback/releases/tag/v2.0.0}{When does feedback help gradient descent with relative errors?} Companion preprint, version 2, 27 December 2026.
+\end{thebibliography}
+\end{document}

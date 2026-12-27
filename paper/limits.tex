@@ -1,0 +1,43 @@
+\section{Taking the joint limit}\label{sec:limits}
+
+\begin{proof}[Completion of Theorems~\ref{thm:order} and~\ref{thm:lead}]
+The upper bounds were proved in Section~\ref{sec:upper}. Since
+$A_n^\infty\le A_n$, it suffices near unit error to use
+Proposition~\ref{prop:joint}. In the notation of~\eqref{eq:coefficient},
+\begin{align}
+ c&=1+\min\{\log\rho,2\log(1/(Ap))\}
+       -4\alpha+\tfrac{32\alpha}9 q_0^{1/8},\label{eq:cexp}\\
+ c&\ge5/9,\qquad
+ \Lambda-2\log(Ad)-4\alpha\le c\le\Lambda .\nonumber
+\end{align}
+Indeed the rising interval has nonnegative length, and
+$1/\epsilon=d/p$. For fixed $\alpha$ these bounds give $c\asymp\Lambda$
+with constants allowed to depend on $\alpha$ and the fixed $E$.
+Fixing $\alpha=1$ and $\sigma=3/4$ proves the uniform lower bound
+near unit error, by $p=\epsilon d$. On the remaining compact range
+of $\delta$, the budgeted plateau in Theorem~\ref{thm:random} suffices
+for~\eqref{eq:order}, since $\Lambda/\epsilon^2$ is bounded there.
+
+For the leading term,~\eqref{eq:joint} yields
+\[
+ \frac{n\epsilon^2 A_n^\infty(\delta,\rho)}{\Lambda}
+ \ge\frac{16\sigma^2}{d^2}\frac{c}{\Lambda}
+ \left(1+\frac{4cC_{\sigma,\alpha}}{n p^2}\right)^{-1}.
+\]
+Take any sequence in the stated regime. Along subsequences on which
+$\Lambda\to\infty$, the ratio $c/\Lambda$ tends to one for each fixed
+$\alpha$. Along subsequences on which $\Lambda$ stays bounded, eventually
+$q_0=1/\rho$ and $c/\Lambda\ge1-4\alpha$. For fixed $\sigma,\alpha$
+the final factor tends to one. Take the lower limit first, then
+$\alpha\downarrow0$ and $\sigma\uparrow1$. These alternatives suffice
+since every sequence has a subsequence of one of the two types.
+\end{proof}
+
+\begin{remark}
+The theorem permits a growing uncertainty interval. If
+$\rho=\epsilon^{-s}$ for fixed $s>0$, the coefficient in front of
+$\log(1/\epsilon)/(n\epsilon^2)$ is $4\min(s,2)$. Thus an interval
+spanning more than $\epsilon^{-2}$ gives no further leading-order
+penalty. No assertion is made that the score equals its leading term
+near the transition $n\epsilon^2\asymp\Lambda$.
+\end{remark}

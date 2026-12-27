@@ -1,0 +1,86 @@
+\section{A path of increasing gradient norm}\label{sec:ramp}
+
+We will have to increase a bounded gradient to order $1/p$ in a time of
+order $1/p^2$. A direct sequence of activations with one new coordinate
+at a time can give very large constants depending on $p$. Instead we use
+a family of coordinates that can grow simultaneously. We use the functions $H_u$ of Section~\ref{sec:prefix}.
+
+\begin{lemma}\label{lem:ramp}
+Let $W\ge256$, $M\ge1$, $K=M/p^2$, and $s_0=WpK\le K/256$.
+Consider any finite decreasing mesh in $[s_0,K/256]$ ending at $s_0$,
+allowing repetitions. There are finitely many capped coordinates and
+positions $X(s)$ on this mesh with total objective at the first position
+at most $K$, and squared gradient $G(s)\le K^2/s^2$ at every position.
+For every transition $s\to u$ there is a vector $Y$ with
+\begin{equation}\label{eq:ramp}
+ X(u)=X(s)-(s-u)Y,\qquad
+ \norm{Y}\le44/256,\qquad
+ \langle \nabla f(X(s)),Y\rangle\ge 1+pG(s).
+\end{equation}
+At the last position, a distinguished subset of coordinates is saturated,
+with combined gradient norm $1/(2Wp)$ and every position at least
+$13W^2M/512$ times its cap.
+\end{lemma}
+
+\begin{proof}
+For the moment perform the calculations with a continuum of unit caps,
+where summation means integration against
+$d\nu(T)=2K^2 T^{-3}\,dT$ for $T\ge s_0$. Define
+\[
+ A(s)=\frac1{16}+\frac{3s}K-\frac{3pK}s,\qquad
+ X_T(s)=\frac{s^2}K A(s)[1-s/T]_+,\qquad g_T(s)=\min(1,X_T(s)).
+\]
+Then $13/256\le A\le19/256$ and $0\le sA'\le6/256$.
+Direct integration gives
+\[
+ \int H_1(X_T(s))\,d\nu\le\int X_T(s)\,d\nu=KA(s)/3,\qquad
+ G(s)=\int g_T(s)^2\,d\nu\le \nu([s,\infty))=K^2/s^2 .
+\]
+At $s_0$, the coordinates with $T\ge2s_0$ have
+$X_T(s_0)\ge13W^2M/512>1$, and their mass is $1/(4W^2p^2)$.
+
+Let $Y_T$ be the divided difference $(X_T(s)-X_T(u))/(s-u)$ for $u<s$,
+or the derivative at $s$ for a repetition, with value zero at the
+single exceptional point $T=s$. For $T>s$,
+\[
+ |X'_T(s)|=\frac{s}K\,\big|A(s)(2-3s/T)+sA'(s)(1-s/T)\big|
+ \le\frac{44}{256}\frac sK .
+\]
+The derivative vanishes for $T<s$, so its squared integral is at most
+$(44/256)^2$. Each path is piecewise continuously differentiable and absolutely continuous. Averaging its derivative on $[u,s]$ and using Cauchy--Schwarz gives the
+same bound for the squared integral of $Y_T$.
+
+We claim $g_T(s)Y_T\ge Y_T$ almost everywhere. For $T<s$ the secant is
+nonpositive. If $T\ge s$ and $X_T(s)<1$, put $\eta=1-s/T$. Then
+$\eta\le256/(13W^2M)\le1/3328$. For $u\le s/2$ we have
+$X_T(u)\ge13W^2M/512>1$. For $u>s/2$, write $B(s)=s^2 A(s)/K$. Then
+\begin{align*}
+ X_T(s)-X_T(u)
+ &= (B(s)-B(u))\eta-B(u)(s-u)/T\\
+ &\le (s-u)\frac{s}K
+ \left(\frac{44}{256}\eta-\frac{13}{1024}(1-\eta)\right)\le0.
+\end{align*}
+The same sign for the derivative follows from the formula for $X'_T$.
+Saturated coordinates give equality in the claim. Thus
+\[
+ \int g_T(s)Y_T\,d\nu\ \ge\ \int Y_T\,d\nu
+ =\frac K3\frac{A(s)-A(u)}{s-u}=1+\frac{pK^2}{su}\ge1+pG(s).
+\]
+For a repetition the quotient means $A'(s)$, by direct integration or
+differentiation under the integral.
+
+It remains to have a single finite function for all the transitions.
+In $z=1/T$ the measure has density $2K^2z$ on $[0,1/s_0]$.
+Split at $1/(2s_0)$ and at the zeros and saturation breakpoints for all
+mesh points. On each open interval the positions, gradients and reports
+are affine in $z$. All sums used above involve polynomials of degree at
+most two on each piece. Two strictly interior nodes suffice to integrate
+these exactly. Indeed for a piece $(l,r)$ let $m,v$ be its conditional
+mean and variance. Since $0<v<(m-l)(r-m)$, choose
+$v/(r-m)<x<m-l$ and use the nodes $m-x,m+v/x$ with positive masses
+giving mean $m$ and the correct total mass. Their conditional variance
+is $v$. At a node of mass $\omega$, scale position, cap and report
+by $\sqrt{\omega}$. This multiplies function values and every quadratic
+test by $\omega$. The integral of $Y_T$ corresponds to the sum of the scaled reports weighted by their caps. The update is exact in each coordinate. The number
+of coordinates is linear in the number of distinct mesh points.
+\end{proof}

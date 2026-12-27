@@ -1,0 +1,118 @@
+\section{Two stopping rules}\label{sec:upper}
+
+Use a constant step $h=1/d$ up to a stopping decision. At that decision
+and thereafter take zero steps. In particular the last point is the
+point at the stopping decision. We analyze an uninterrupted trajectory
+until the first hit. Any prefix can be continued for this purpose,
+for example with exact reports. Set
+\[
+ S_i=\sum_{j<i} Q_j,\qquad L_i=\sum_{j<i}\sqrt{Q_j},\qquad
+ D_i=2(f(x_i)-f_*).
+\]
+The error ball is equivalent to
+\begin{equation}\label{eq:ball}
+ 2\ip{g_i}{y_i}\ge Q_i+pG_i .
+\end{equation}
+Since $\epsilon^2 G_i\le Q_i\le d^2G_i$,
+smoothness yields, on every executed constant step,
+\begin{equation}\label{eq:des}
+ D_i-D_{i+1}\ge h(1-h)Q_i+hpG_i\ge h^2Q_i .
+\end{equation}
+Smoothness at $x_i-g_i$ also gives $G_i\le D_i$. Thus
+$h^2 S_i+G_i\le D$. Convexity at $x_j$ and the triangle inequality
+give a second constraint on any uninterrupted run,
+\begin{equation}\label{eq:length}
+ h\epsilon(S_n-S_j)\le 2\sqrt{Q_j}\,(L_n-L_j),\qquad j<n .
+\end{equation}
+Indeed $h^2(S_n-S_j)\le D_j-D_n\le2\sqrt{G_j}\,h(L_n-L_j)$.
+
+\begin{prop}[With a numerical interval]\label{prop:advice}
+Suppose $d_0\le D\le\rho d_0$ with $1\le\rho<\infty$.
+For $a>0$ put $z_0=0$ and $z_{i+1}=z_i+a\max(1,z_i)$.
+If $z_n\ge\rho$, the worst-case score is at most
+\begin{equation}\label{eq:res}
+ X(a)=\frac{a d^2}{\epsilon^2+a d^2}.
+\end{equation}
+In particular one can take
+\begin{equation}\label{eq:coefknown}
+ a=\min\{\rho/n,\exp((1+\log\rho)/n)-1\}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Stop at the first $0\le i<n$ for which
+\begin{equation}\label{eq:stopad}
+ Q_i\le a\max\{(1-X(a))d^2 d_0,S_i\}.
+\end{equation}
+If the first entry of the maximum is active then
+$\epsilon^2G_i\le a(1-X(a))d^2D$ gives the claim. If the second
+entry is active, $\epsilon^2G_i\le aS_i\le ad^2(D-G_i)$ gives the
+same conclusion. If no test passes, induction gives
+$S_n>(1-X(a))d^2d_0 z_n$, so $G_n\le D-h^2 S_n\le X(a)D$.
+
+For the first choice in~\eqref{eq:coefknown}, $z_n\ge na$.
+For the second define
+$\phi(z)=z$ for $0\le z\le1$, and $\phi(z)=1+\log z$ for $z\ge1$.
+Every step increases $\phi$ by at least $\log(1+a)$.
+Only a step crossing one needs checking. For $z\le1\le z+a$ use
+$\log((1+a)/(z+a))\le(1-z)/(z+a)\le1-z$.
+Thus $\phi(z_n)\ge1+\log\rho$ as required.
+\end{proof}
+
+A simpler test replaces $1-X(a)$ in~\eqref{eq:stopad} by one.
+It must then hit since otherwise $S_n>d^2D$.
+This variant guarantees $G_n/D\le ad^2/\epsilon^2$.
+The improvement in~\eqref{eq:res} uses the unspent part of the gap.
+
+\begin{prop}[Without an initial scale]\label{prop:stop}
+Suppose $n=m+k$ with $m,k\ge1$, $a>0$, $c=\sqrt{1+a}$ and
+\begin{equation}\label{eq:testparam}
+ ma\ge1,\qquad 2(c+1)\le h\epsilon(c^k-1).
+\end{equation}
+After $m$ steps, stop at the first $m\le i<n$ with $Q_i\le a S_i$.
+There is always such a hit and $G_n/D\le X(a)$. For $n\ge3$ one can take
+\begin{equation}\label{eq:coefunknown}
+ a=\exp\left(\frac{1+2\log(1+4d/\epsilon)}{n-2}\right)-1,
+ \qquad m=\lceil1/a\rceil .
+\end{equation}
+\end{prop}
+\begin{proof}
+If $S_m=0$ the first report vanishes and all later points are stationary.
+Otherwise suppose there is no hit. Then $S_{i+1}>(1+a)S_i$ for $i\ge m$
+up to $n-1$, and
+\[
+ \sqrt a\,\sqrt{Q_i}
+ \le (c+1)\big(\sqrt{S_{i+1}}-\sqrt{S_i}\big).
+\]
+For this inequality use
+$\sqrt{S_i}<\sqrt{Q_i/a}$ and
+$\sqrt{S_{i+1}}\le c\sqrt{Q_i/a}$ in the conjugate denominator.
+Choose $j<m$ minimizing $Q_j$. Put $U=\sqrt{S_n}$, $V=\sqrt{S_m}$.
+We have $\sqrt{Q_j}L_m\le V^2$ and $\sqrt{Q_j}\le\sqrt a\,V$.
+Summation followed by~\eqref{eq:length} yields
+\[
+ h\epsilon(U^2-V^2)
+ \le 2\sqrt{Q_j}\,(L_n-L_j)
+ \le 2V^2+2(c+1)V(U-V)\le 2(c+1)V(U+V).
+\]
+But $U>c^k V$, contradicting~\eqref{eq:testparam}. At a hit the second
+case of Proposition~\ref{prop:advice} applies.
+
+For~\eqref{eq:coefunknown} write $u=\log(1+a)$. Since $mu\le1+u$,
+\[
+ (n-m)u\ge u+2\log(1+4d/\epsilon)>0.
+\]
+Therefore $m<n$ and $c^{n-m}\ge c(1+4d/\epsilon)
+\ge1+2(c+1)d/\epsilon$, as needed.
+\end{proof}
+
+For either rule the budget is respected on arbitrary inputs. In the
+regime of Theorem~\ref{thm:lead}, use the smaller available coefficient.
+If $\Lambda$ stays bounded, the known-interval formula gives
+$na\le(1+o(1))\Lambda$. If $\Lambda\to\infty$, the smaller exponent in
+\eqref{eq:coefknown} and~\eqref{eq:coefunknown} is at most
+$(\Lambda+O(1))/(n-2)=o(1)$. The same conclusion follows.
+Applying these cases to subsequences and using $d\to2$ gives the upper
+limit in~\eqref{eq:lead}. For all $n,\delta,\rho$, when $n\ge 10\Lambda$
+the same formulas give $a=O(\Lambda/n)$ with an absolute constant.
+For smaller $n$ take only zero steps. This proves the upper side
+of~\eqref{eq:order}.

@@ -1,0 +1,179 @@
+\section{Horizon limits at fixed error}\label{sec:fixed}
+
+Write
+\[
+ C_-=\liminf_{n\to\infty} nA_n(\delta,\rho),\qquad
+ C_+=\limsup_{n\to\infty} nA_n(\delta,\rho),
+\]
+and use $C_\pm^\infty$ for unrestricted lengths. This section gives
+a bounded additive remainder after this horizon limit and a separate
+lower bound at moderate error. Its constructions use a number of
+coordinates independent of $n$ once all other parameters are fixed.
+
+\begin{prop}\label{prop:bounded}
+Uniformly in $1\le\rho\le\infty$, as $\epsilon\downarrow0$,
+\begin{equation}\label{eq:bounded}
+ 4\Lambda-O(1)\ \le\ \epsilon^2 C_-^\infty
+ \le \epsilon^2 C_+\ \le\ 4\Lambda+O(1).
+\end{equation}
+In particular, for no scale information, the center is
+$8\log(1/\epsilon)+O(1)$. No existence of a horizon limit is presumed.
+\end{prop}
+
+The direct use of Proposition~\ref{prop:joint} loses an arbitrary
+fraction in the leading coefficient if $\sigma<1$ is kept fixed.
+For~\eqref{eq:bounded} we can spend any fixed amount depending on $p$
+in the last part of the run.
+
+\begin{lemma}[A final increase for fixed parameters]\label{lem:fixed}
+Fix $p>0$, $F\ge0$ and $0<b_0\le b_1<B$ such that
+\begin{equation}\label{eq:interval}
+ 2v-1-p(v^2+F^2)>0\qquad(b_0\le v\le B).
+\end{equation}
+For each simulated list let $b\in[b_0,b_1]$ and $0<t_i\le1$.
+Suppose $t_i\to1$ uniformly over lists and indices with
+$\sum_{k\ge i}h_k\le R$ for every fixed $R$, as $n\to\infty$.
+Suppose nonnegative numbers $v_i$ are specified for the entire list
+and any prefix can be realized at those norms with a
+saturated first coordinate of cap $b$, first components $v_i$, a flat coordinate and other blocks of bounded initial cost and
+gradient norm at most $F$ throughout, including at the prefix endpoint.
+Increasing the initial position of the saturated coordinate must
+preserve that realization. For fixed $H_0,\zeta>0$ suppose the flat
+component has magnitude at least $\zeta$ for all $h_i\ge H_0$.
+The first coordinate can start at $b+\sum_{\rm prefix}h_i v_i$.
+
+Then for all sufficiently large $n$ the entire list is realizable with
+\[
+ G_n\ge B^2,\qquad D\le 2b\sum_{i<n}h_i v_i+O(1).
+\]
+All bounds are uniform over lists for the fixed parameters. If the prefix error tests also reserve part of
+$F^2$ for an extra coordinate with zero report, one can use that
+allowance to fill the gap afterwards. In this case the initial cost
+bound is before filling.
+\end{lemma}
+
+\begin{proof}
+Choose $J$ so large that the partition $b=P_0<\dots<P_J=B$ into equal
+squared increments has $p(P_j^2-P_{j-1}^2)$ below half the minimum in
+\eqref{eq:interval}, uniformly in $b$. Let $a_j^2=P_j^2-P_{j-1}^2$,
+$a_j>0$. By compactness choose $0<\theta<1$ small and $0<\tau<1$
+near one so that for $t\in[\tau,1]$,
+\begin{align*}
+ 2t(\sqrt{1-\theta^2}P_{j-1}-\theta a_j)&\ge t^2+p(P_j^2+F^2),\\
+ 2tB&\ge t^2+p(B^2+F^2).
+\end{align*}
+Use $\gamma=\tau\theta$, $R_{J+1}=0$ and constants
+\[
+ A_j=(B+R_{j+1})/\gamma,\quad V_j=R_{j+1}+A_j,
+ \quad L_j=\max\{H_0,(B+V_j)/\zeta\},\quad R_j=V_j+L_j.
+\]
+Take $n$ large enough that norms with remaining sum at most $R_1$ are
+at least $\tau$. Select stages backwards, taking the shortest suffix
+of the remaining list with sum at least $A_j$. When its crossing step
+is smaller than $L_j$, all selected stages together have length at most
+$R_j$. If there is too little length to choose any required stage, the
+whole list has sum at most $R_1$. Start on a single plateau of slope $B$
+at $B+R_1$ and report $t_i$ along it.
+
+If a crossing step is at least $L_j$, the strictly later sum is at most
+$V_j$. Use the prefix through that step and redirect magnitude $\zeta$
+from its flat component negatively into a fresh coordinate of cap
+$\sqrt{B^2-b^2}$. Its derivative was zero. Its displacement is at least
+$B+V_j$. For all later reports use norm $t_i$ along the combined
+saturated gradients of norm $B$, freezing the other blocks. The second
+inequality above applies.
+
+If all stages fit, use the prefix up to them. At stage $j$ report
+$t_i$ times the unit vector formed from $\sqrt{1-\theta^2}$ times
+the direction of all previous saturated slopes, including the first,
+and $-\theta$ on a fresh coordinate of cap $a_j$ initially at zero.
+The first inequality tests the worst case for the fresh derivative.
+Its displacement is at least $B+R_{j+1}$ by the end of that stage,
+so it stays saturated thereafter. In either case involving the prefix,
+add $R_1$ to the first starting position. This covers all losses in
+the final stages at an additive cost bounded independently of $n$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:bounded}]
+For the upper bound Section~\ref{sec:upper} gives
+\begin{equation}\label{eq:Cupper}
+ \epsilon^2 C_+\le
+ d^2\min\{1+\log\rho,\,1+2\log(1+4d/\epsilon)\}.
+\end{equation}
+For the lower bound use Section~\ref{sec:simulate} with $E=1$,
+$\alpha=1$ and $\lambda=c/n$. For sufficiently small fixed $p$ and
+all sufficiently large $n$ the simulation is valid. We have
+$2\le b\le2(Ap)^{-1/4}<B=\delta/\epsilon$. Take $F^2=3$ to allow
+the plane and one unit for the frozen coordinate. The concave quadratic
+in~\eqref{eq:interval} has values $3-7p$ at $2$ and $2\delta-4p$ at $B$.
+Both are positive for small $p$. Lemma~\ref{lem:prefix} supplies the
+prefix, with $H_0=2$, $\zeta=Ap/2$. Estimate~\eqref{eq:charge} gives
+the required late norm convergence since $w(h)\le4h$.
+Use Lemma~\ref{lem:fixed} and the gap adjustment with
+$\bar D=n/(4c)+O_p(1)$, choosing the additive allowance uniformly over
+all possible lists before simulation. Thus
+\[
+ \epsilon^2 C_-^\infty\ge4\delta^2 c.
+\]
+Now~\eqref{eq:cexp} with $A=224$ gives $c\ge\Lambda-O(1)$.
+Since $p\Lambda=o(1)$ uniformly, this proves~\eqref{eq:bounded}.
+\end{proof}
+
+\subsection{An explicit estimate at each positive error level}
+\begin{prop}\label{prop:moderate}
+Under the length budget, let $0<\delta<1$ and $z=\epsilon/d$.
+For all $1\le\rho\le\infty$,
+\begin{equation}\label{eq:moderate}
+ C_-\ge \frac{1+z-\max\{z^2,1/\rho\}^{\epsilon/2}}
+                  {\epsilon^2 z(1+z)} .
+\end{equation}
+At $\delta=1/2$ this gives $3$ with the exact gap and
+$12-3\sqrt3\approx6.804$ without scale information.
+\end{prop}
+\begin{proof}
+Fix $1/d<b<B<1/\epsilon$, $\epsilon^2 b^2<q_0\le1$ with
+$q_0\ge1/\rho$. The roots of $2v-1-pv^2$ are $1/d$ and $1/\epsilon$.
+Also $\epsilon b<\sqrt{q_0}\le1<db$. Choose $F>0$ small enough that
+\eqref{eq:interval} holds on $[b,B]$ and $2bt>t^2+p(b^2+F^2)$ for
+$t\in[\sqrt{q_0},1]$. Reserve $F^2$ to fill the gap. Put
+\[
+ a=p(b^2+F^2),\quad
+ J=\frac{a(1+a)}{1+a-q_0^{a/(1+a)}},\quad u_*=\frac{J}{1+a},
+\]
+and choose the profile
+\[
+ q(u)=\begin{cases}
+ q_0,&u\le u_*,\\
+ q_0\big(u_*/(J-au)\big)^{(1+a)/a},&u_*\le u\le1 .
+ \end{cases}
+\]
+Here $a<J\le1+a$ and $q$ is positive, continuous and nondecreasing
+with $q(1)=1$, including $q_0=1$ when $u_*=1$.
+Simulate $Q_i=d_0 q(u_i)/(\bar D q_0)$ for
+$u_i=\sum_{k<i}h_k/n\le1$. Take $\bar D=nJ+O(1)$ with a uniform
+allowance as justified below, and $d_0=1$ if $\rho=\infty$.
+Normalize $t_i^2=q(u_i)/q(u_n)$. Uniform continuity gives the late
+norm condition of Lemma~\ref{lem:fixed}.
+On the plateau use first component $v_i=(t_i^2+a)/(2b)$ and flat
+component $\sqrt{t_i^2-v_i^2}$. This pays the full error cost
+including $pF^2$ and the flat magnitude has a positive uniform lower
+bound by the choice of $F$.
+
+By the left sum bound,
+\[
+ \frac{2b}n\sum_i h_i v_i
+ \le\frac{\int_0^{u_n} q(u)\,du}{q(u_n)}+a u_n\le J.
+\]
+For $u_n\le u_*$ the expression is $(1+a)u_n$. On the second piece
+$\int_0^u q(v)\,dv=(J-au)q(u)$, by differentiation and matching at
+$u_*$. Apply Lemma~\ref{lem:fixed} with $b_0=b_1=b$. The additive
+cost is bounded uniformly over the lists, so $\bar D$ could indeed
+be fixed before simulation. Use the gap adjustment of
+Section~\ref{sec:simulate} with cap $\min(F,\sqrt m)$ for a positive
+deficit $m$, then dilate. This yields
+$A_n(\delta,\rho)\ge B^2/(nJ+O(1))$.
+Take the lower limit in $n$ before sending $F\downarrow0$,
+$B\uparrow1/\epsilon$, $b\downarrow1/d$ and
+$q_0\to\max\{z^2,1/\rho\}$ through admissible values.
+Then $a\to z$ and $z/(1+z)=\epsilon/2$, giving~\eqref{eq:moderate}.
+\end{proof}

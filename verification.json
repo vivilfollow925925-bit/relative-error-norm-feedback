@@ -1,0 +1,376 @@
+{
+  "version": "Lean (version 4.11.0, x86_64-w64-windows-gnu, commit ec3042d94bd1, Release)",
+  "mathlib": "20c73142afa995ac9c8fb80a9bb585a55ca38308",
+  "result": "PASS. 9 modules, 63 distinct declarations audited.",
+  "files": [
+    {
+      "file": "lean/Objective.lean",
+      "sha256": "b9caa786f98eecccd48282ea54199f8728508a4e22ecd6b9f334d072f7c6b712",
+      "axiom_reports": {
+        "LC.step": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LC.estimate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LC.interp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "file": "lean/Smooth.lean",
+      "sha256": "2b9403743dd18db2fe21b32bff15435812a88ae67e6df2eb166e00783c34135f",
+      "axiom_reports": {
+        "ObjectiveBridge.model": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "file": "lean/Threshold.lean",
+      "sha256": "9929f22ee8bab65602e4d3330fbbf1e326ab3a5a7c6cb002fe4a6a3907a00e51",
+      "axiom_reports": {
+        "NormStop.charge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NormStop.growth": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NormStop.hit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "file": "lean/StopGuarantee.lean",
+      "sha256": "1db76939a1b1b26e13630ce50db4aba8b70ceb9e3867cf8f9b8c984c31c06bac",
+      "axiom_reports": {
+        "NormStop.angle": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NormStop.segment": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NormStop.slope": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NormStop.guarantee": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "file": "lean/Advice.lean",
+      "sha256": "fe6416c211ced4035d476d2bbcdbd2468d34bb05db0752066bb36f9588bfdfd4",
+      "axiom_reports": {
+        "NormStop.Advice.increment": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NormStop.Advice.hit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NormStop.Advice.coefficient_spec": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NormStop.Advice.guarantee": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "file": "lean/PrivateStop.lean",
+      "sha256": "8dfb395839c51dcd6a59be5360c90d20ee383e8e93502dab86134aab273c1a6e",
+      "axiom_reports": {
+        "NormStop.PrivateStop.budget": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NormStop.PrivateStop.distribution": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NormStop.PrivateStop.admissible": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NormStop.PrivateStop.Oracle.endpoint": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NormStop.PrivateStop.guarantee": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "file": "lean/Radial.lean",
+      "sha256": "a1b5f24bd23e9ecb074aed7497b7e5f9dbf51ccff422cd954d7e2f4ebb67697e",
+      "axiom_reports": {
+        "Radial.coeff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Radial.Params.bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Radial.Params.cost": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Radial.Params.spare": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Radial.radius": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Radial.saturated": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Radial.huber_formula": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Radial.feasible": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Radial.geometry": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Radial.stays": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Radial.Params.total": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Radial.Params.error": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Radial.Params.next": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Radial.Params.relative": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Radial.model": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Radial.huber_gradient": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Radial.huber_convex": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Radial.huber_smooth": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Radial.prefixRun": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "file": "lean/FreePlane.lean",
+      "sha256": "0bbbceedd6d3a3773373f3cef0dd930f2316a75098be9eace0e3fb342fc66ccf",
+      "axiom_reports": {
+        "FreePlane.radius": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FreePlane.feasible": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FreePlane.geometry": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FreePlane.Conditions.large_stays": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FreePlane.Conditions.large_norm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FreePlane.Conditions.large_error": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FreePlane.Conditions.combined": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FreePlane.Conditions.relative_frozen": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FreePlane.Conditions.charge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FreePlane.increasing": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FreePlane.decreasing": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FreePlane.log_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "FreePlane.prefix_charge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "file": "lean/Ramp.lean",
+      "sha256": "e617bc33d01a74d54b949b9ee620b57b4196138436284b881186291f6d3e4ecf",
+      "axiom_reports": {
+        "Ramp.window": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Ramp.baseFormula": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Ramp.diagonalFormula": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Ramp.secantNonpos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Ramp.reportNonpos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Ramp.reportProduct": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Ramp.update": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Ramp.terminalHeight": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Ramp.finiteStep": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Ramp.twoInterior": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Ramp.intervalQuadrature": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  ]
+}

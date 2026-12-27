@@ -1,0 +1,163 @@
+\section{A uniform lower bound}\label{sec:lower}
+
+Here is the estimate that allows both parameters to vary. The constant
+in the additive term is independent of $n$ and $p$.
+\begin{prop}\label{prop:joint}
+Fix $1/2<\sigma<1$, $0<\alpha\le1$, and put
+$\eta=1/16384$, $E=1+\eta^{-2}$. Take $c$ from~\eqref{eq:coefficient}.
+There is a finite constant $C_{\sigma,\alpha}>0$ such that for all
+sufficiently small $p>0$, every $n\ge1$ and every $\rho\in[1,\infty]$,
+\begin{equation}\label{eq:joint}
+ A_n^\infty(\delta,\rho)\ \ge\
+ \frac{4\sigma^2/p^2}{C_{\sigma,\alpha}/p^2+n/(4c)} .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+We first choose constants for a short final part of the path.
+In this part measure gradient norms in units of $1/p$. Put $B=2\sigma$.
+Choose $W\ge256$ so large that, with $a=1/(2W)$,
+\[
+ \min_{a\le v\le B} (2v-v^2)>W^{-2}.
+\]
+This follows by checking the endpoints. Choose a partition
+$a=P_0<P_1<\dots<P_J=B$ so fine that $2P_{j-1}>P_j^2+W^{-2}$.
+With $d_j=(P_j^2-P_{j-1}^2)^{1/2}$, choose
+$0<\theta<1$ small and $1/2<\tau<1$ close enough to one that
+for all $t\in[\tau,1]$,
+\begin{align}
+ 2t\left(\sqrt{1-\theta^2}P_{j-1}-\theta d_j\right)&>
+ P_j^2+W^{-2},\quad 1\le j\le J,\label{eq:slack}\\
+ 2tB&>B^2+W^{-2}.\nonumber
+\end{align}
+The slack is uniform over this finite family and compact interval.
+In particular it absorbs $p+p^2(b^2+3)$ for small $p$, since the simulated $b$ of
+Section~\ref{sec:simulate} satisfies $b^2=O_\alpha(p^{-1/2})$ uniformly.
+
+\topic{Lengths for the last coordinates}
+Put $\gamma=\tau\theta$ and choose constants backwards by
+\[
+ R_{J+1}=0,\qquad A_j=(d_j+R_{j+1})/\gamma,\qquad
+ V_j=A_j+R_{j+1},\qquad L_j=4(B+V_j),\qquad R_j=V_j+L_j.
+\]
+All depend on $\sigma$ and the choices just made. Fix $M\ge1$ sufficiently
+large that $13W^2 M/512\ge 1+R_1/a$. Use $K=M/p^2$, $s_0=WpK$ as in
+Lemma~\ref{lem:ramp}. We henceforth take $p$ so small that
+\begin{equation}\label{eq:size}
+ s_0+17\eta K\le K/256,\qquad (B+R_1)/p\le\eta K,\qquad p(b^2+3)\le1.
+\end{equation}
+
+\topic{Simulation}
+Fix any rule, with no length restriction. Simulate it by
+Section~\ref{sec:simulate} with
+\[
+ \lambda=\min\{\xi/K,c/n\},\qquad
+ \bar D=C_{\sigma,\alpha}/p^2+n/(4c),
+\]
+where $0<\xi\le1$ is chosen so that $\exp[-\xi(1+72\eta)]\ge\tau$.
+The constant $C_{\sigma,\alpha}$ is chosen at the end of the proof
+using only bounds that are uniform over all simulated lists.
+At every index with remaining step sum at most $17\eta K+R_1/p$,
+and also one index immediately preceding any such suffix, we have
+$t_i\ge\tau$. Indeed the remaining sum of $w$ is at most $1+72\eta K$
+by~\eqref{eq:size}, so~\eqref{eq:charge} applies. In all tests reserve
+a squared gradient of one for the extra coordinate that fixes the gap.
+
+\topic{A long step}
+In some cases below we identify a step $h_i\ge2$ with $t_i\ge\tau$,
+$t_k\ge\tau$ for all $k>i$, and
+\begin{equation}\label{eq:large}
+ h_i/4\ge B/p+\sum_{k>i}h_k.
+\end{equation}
+Use the prefix of Lemma~\ref{lem:prefix} through this step, with only the
+reserved coordinate frozen. At this step redirect magnitude $1/4$
+from the flat component into a new coordinate of cap $B/p$ starting at
+zero, with negative sign. This means reducing the flat square by $1/16$.
+The norm is unchanged, the new derivative was zero, and the flat
+magnitude was at least $t_i/2>1/4$. By~\eqref{eq:large} the fresh
+coordinate remains saturated if we give every later report entirely
+in it, with component $t_k$. Error feasibility follows from
+$2t_k B\ge p t_k^2+B^2+p^2(b^2+3)$ by~\eqref{eq:slack}. The terminal
+squared gradient is at least $B^2/p^2$.
+
+\topic{Partition of the steps}
+Starting at the end, and for $j=J,\ldots,1$, choose the shortest
+remaining suffix whose step sum is at least $A_j/p$. The already
+chosen stages have step sum at most $R_{j+1}/p$.
+If the crossing step is at least $L_j/p$, the sum strictly after it
+is at most $V_j/p$. Thus~\eqref{eq:large} holds, the needed norms are
+at least $\tau$, and we are done by the preceding construction.
+Otherwise the total including stage $j$ is at most $R_j/p$.
+If there is too little length to choose a stage, the entire sum is at
+most $R_1/p$. In this case start at $(B+R_1)/p$ in a single coordinate
+of cap $B/p$ and use reports $t_i$ in that direction. Including the reserved coordinate, these reports are admissible
+by~\eqref{eq:slack}. The initial gap is $O_\sigma(p^{-2})$.
+
+When all stages have been chosen, take the shortest suffix of the
+remaining steps of sum at least $\eta K$, or all remaining steps if
+there is less length. Call this the middle part. If its crossing step
+is larger than $16\eta K$, the length strictly after that step is at
+most $\eta K+R_1/p$. Again~\eqref{eq:large} holds by~\eqref{eq:size}
+and the norms are large enough. In all remaining cases the middle
+part has length $S\le17\eta K$ and every report from its start onward
+has norm in $[\tau,1]$. A nonempty prefix before the middle part implies
+$S\ge\eta K$.
+
+\topic{Realization in the remaining cases}
+Start the coordinates of Lemma~\ref{lem:ramp} at $s=s_0+S$. For all
+steps before the middle part use the prefix construction with these
+coordinates frozen and with zero reports in them. When there is such
+a prefix, their squared gradient is at most $K^2/(s_0+S)^2\le\eta^{-2}$,
+so $E$ covers them and the reserved unit. Freeze the first plateau and plane
+from the end of the prefix onward, leaving squared gradient $b^2+2$
+there. If the prefix is empty these two blocks may simply be omitted.
+
+In the middle part decrease $s$ by each step size, ending at $s_0$.
+Use all successive boundary times for the mesh, including repetitions.
+Use the vector $Y$ of~\eqref{eq:ramp} and fill its norm to $t_i$ in a
+flat coordinate. This is possible since $44/256<\tau$, and
+\[
+ 2\langle g_i,y_i\rangle\ge 2+2pG(s)
+ \ge t_i^2+p\big(G(s)+b^2+3\big).
+\]
+At $s_0$ select the distinguished subset from Lemma~\ref{lem:ramp},
+of gradient norm $a/p$. All other coordinates of the middle part
+are frozen for the rest of the run. Their squared gradient is at most
+$1/(W^2p^2)$.
+
+For stage $j$ let $g_{\rm old}$ collect the distinguished saturated
+coordinates and the new coordinates from earlier stages, with norm
+$P_{j-1}/p$. Use a fresh coordinate of cap $d_j/p$, initially zero, and
+make the report
+\[
+ t_i\left(\sqrt{1-\theta^2}\,\frac{g_{\rm old}}{\norm{g_{\rm old}}}
+                  -\theta e_{\rm fresh}\right).
+\]
+The fresh derivative is in $[0,d_j/p]$. After multiplying the error test
+by $p$, its left side is at least the left side of~\eqref{eq:slack}
+and its right side is at most
+$pt_i^2+P_j^2+W^{-2}+p^2(b^2+3)$. Thus the report is admissible.
+The fresh displacement is at least
+$\gamma A_j/p=(d_j+R_{j+1})/p$, covering all later losses.
+Each distinguished coordinate loses at most $p/a$ times its cap
+per unit step length. Its starting reserve covers $R_1/p$ by the
+choice of $M$. This proves saturation by induction, including at
+the last iterate. The final gradient has norm at least $B/p$.
+
+\topic{Initial cost}
+In cases with the prefix construction, twice its initial cost on
+the first plateau and plane is at most $b^2+2+1/(4\lambda)$ by
+Lemma~\ref{lem:charge}. The middle coordinates cost at most $2K$
+in the same units and the new coordinates start at zero. The separate
+short-list case costs at most $(B^2+2BR_1)/p^2$. Before filling the
+gap all cases are thus bounded by $\bar D$, for example with
+\[
+ C_{\sigma,\alpha}=4/\alpha^2+2+2M+M/(4\xi)+B^2+2BR_1 .
+\]
+Here we used $b^2\le4/(\alpha^2\sqrt{Ap})$ and
+$1/\lambda\le K/\xi+n/c$. This constant can be fixed before any
+observations. Fill the gap and dilate as in Section~\ref{sec:simulate}.
+The score is at least $B^2/(p^2\bar D)$, proving~\eqref{eq:joint}.
+All examples have finite dimension. For fixed parameters the dimension
+is at most linear in $n$ by Lemma~\ref{lem:ramp}.
+\end{proof}

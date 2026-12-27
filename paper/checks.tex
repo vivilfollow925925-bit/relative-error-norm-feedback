@@ -1,0 +1,50 @@
+\section{Scope of the verification and open questions}\label{sec:checks}
+
+\topic{Upper bounds}
+The Lean development works at $L=1$. Starting with smoothness,
+convexity and a global lower bound, \texttt{NormStop.guarantee}
+establishes existence of a hit under~\eqref{eq:testparam} and the
+bound $ad^2/\epsilon^2$ at any hit. The analogous theorem
+\texttt{NormStop.Advice.guarantee} checks the simpler interval test
+after Proposition~\ref{prop:advice}, with $n\log(1+a)\ge1+\log\rho$.
+The refined residual bound $X(a)$ and the particular no-scale choice
+in~\eqref{eq:coefunknown} use the paper proofs. The statement
+\texttt{NormStop.PrivateStop.guarantee} proves the finite weighted
+score in Theorem~\ref{thm:random} for each fixed oracle tape. Its
+causal state includes any oracle memory. This proof of the upper
+estimate does not need convexity.
+
+\topic{Lower bounds}
+The modules \texttt{Radial} and \texttt{FreePlane} check the radial
+function, the two regimes of the plane update and the step charge.
+They include local inequalities for the rising profile and the
+deduction of the total charge from finite sum estimates.
+The module \texttt{Ramp} checks the sign of unsaturated secants,
+the existence of two interior nodes with the three specified moments
+on each interval, and the finite step inequalities given bounds for
+the weighted sums. The integral identities, assembly over the entire
+mesh, simulation, activation arguments and minimax limits rely on
+the mathematical proofs. No complete machine proof of the lower
+theorems is claimed.
+
+\topic{Finite examples}
+The program \texttt{experiments/feedback.py} tests the two basic hit
+conditions, constructs planar prefixes, fills the initial gap and
+replays the observations. The program \texttt{experiments/ramp.py}
+checks quadrature, actual capped-coordinate paths and independent
+integrals, including repeated points and steps across many scales.
+The program \texttt{experiments/assembly.py} tests the full construction
+of Proposition~\ref{prop:joint} for short lists on the constant part of
+the simulated profile, including the large-step alternatives. The rising
+part is tested separately at the prefix level.
+These are numerical checks of finite examples.
+
+\topic{Remaining questions}
+We have not determined the exact value or existence of
+$\lim_n n A_n(\delta,\rho)$ at fixed $\delta$, or a sharp transition
+profile when $n\epsilon^2/\Lambda$ has a finite positive limit.
+Step rules receiving full direction histories, value queries or
+independent stochastic errors can behave differently. The statements
+are about worst-case smooth convex optimization. They do not measure
+the performance of any given training run.
+\draftnote
