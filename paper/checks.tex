@@ -8,11 +8,22 @@ bound $ad^2/\epsilon^2$ at any hit. The analogous theorem
 \texttt{NormStop.Advice.guarantee} checks the simpler interval test
 after Proposition~\ref{prop:advice}, with $n\log(1+a)\ge1+\log\rho$.
 The refined residual bound $X(a)$ and the particular no-scale choice
-in~\eqref{eq:coefunknown} use the paper proofs. The statement
-\texttt{NormStop.PrivateStop.guarantee} proves the finite weighted
-score in Theorem~\ref{thm:random} for each fixed oracle tape. Its
-causal state includes any oracle memory. This proof of the upper
-estimate does not need convexity.
+in~\eqref{eq:coefunknown} use the paper proofs. In the randomized case, \texttt{EdgeStop.guarantee} proves the finite
+upper bound for any maximizing list as in Proposition~\ref{prop:varied},
+conditional on a fixed causal oracle tape.
+\texttt{EdgeStop.Flat.score} checks the matching scalar example on
+every list within its weighted length allowance. The simpler
+\texttt{NormStop.PrivateStop.guarantee} retains the upper bound without
+convexity from the first version.
+The small-error inequality and finite deterministic rule for a known
+gap are checked by \texttt{EdgeStop.Small.charge} and
+\texttt{EdgeStop.Small.guarantee}.
+The module \texttt{Window} derives the finite product comparison of
+gradient sums from the upper and lower models. The module
+\texttt{BlockStop} verifies the geometric comparison for block means
+and two scalar threshold reductions under their stated hypotheses.
+The conversion of the product into~\eqref{eq:average}, the full block
+argument and the limiting expansion use the paper proofs.
 
 \topic{Lower bounds}
 The modules \texttt{Radial} and \texttt{FreePlane} check the radial
@@ -37,11 +48,16 @@ The program \texttt{experiments/assembly.py} tests the full construction
 of Proposition~\ref{prop:joint} for short lists on the constant part of
 the simulated profile, including the large-step alternatives. The rising
 part is tested separately at the prefix level.
-These are numerical checks of finite examples.
+The script \texttt{experiments/private\_exact.py} uses rational arithmetic
+for private prefix mixtures, plateau equalities and the finite known-gap
+test. The script \texttt{experiments/windows.py} checks one-step
+inequalities, the block tests and the small-error expansion numerically.
+Finite checks do not establish the minimax quantifiers.
 
 \topic{Remaining questions}
-We have not determined the exact value or existence of
-$\lim_n n A_n(\delta,\rho)$ at fixed $\delta$, or a sharp transition
+For a fixed positive error with no scale information we have neither
+the exact deterministic constant nor a proof that the horizon limit
+exists. Also open is a sharp transition
 profile when $n\epsilon^2/\Lambda$ has a finite positive limit.
 Step rules receiving full direction histories, value queries or
 independent stochastic errors can behave differently. The statements

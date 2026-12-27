@@ -1,11 +1,11 @@
-"""Build the 9 source modules in a fresh directory using a prebuilt Lean 4.11 mathlib.
+"""Build the 15 source modules in a fresh directory using a prebuilt Lean 4.11 mathlib.
 Run python check.py --lean /path/to/lean --mathlib /path/to/mathlib4
 With a Lake environment prepared, use lake env python check.py
 """
 from pathlib import Path
 import os, argparse, tempfile, subprocess, re, hashlib, shutil
 ROOT=Path(__file__).resolve().parent
-FILES='Objective Smooth Threshold StopGuarantee Advice PrivateStop Radial FreePlane Ramp'.split()
+FILES='Objective Smooth Threshold StopGuarantee Advice PrivateStop Radial FreePlane Ramp EdgeStop EdgeFlat Small SmallStop Window BlockStop'.split()
 EXPECTED={
     'LC.step',
     'LC.estimate',
@@ -70,6 +70,35 @@ EXPECTED={
     'Ramp.finiteStep',
     'Ramp.twoInterior',
     'Ramp.intervalQuadrature',
+    'EdgeStop.adjacent',
+    'EdgeStop.budget',
+    'EdgeStop.distribution',
+    'EdgeStop.cut_le',
+    'EdgeStop.Oracle.endpoint',
+    'EdgeStop.guarantee',
+    'EdgeStop.Flat.gradient',
+    'EdgeStop.Flat.properties',
+    'EdgeStop.Flat.relative',
+    'EdgeStop.Flat.path',
+    'EdgeStop.Flat.score',
+    'EdgeStop.Small.parameters',
+    'EdgeStop.Small.recenter',
+    'EdgeStop.Small.charge',
+    'EdgeStop.Small.range',
+    'EdgeStop.Small.mass_eq',
+    'EdgeStop.Small.combine',
+    'EdgeStop.Small.bound',
+    'EdgeStop.Small.guarantee',
+    'EdgeStop.Window.increment',
+    'EdgeStop.Window.segment',
+    'EdgeStop.Window.control',
+    'EdgeStop.Window.product',
+    'EdgeStop.Window.tail',
+    'EdgeStop.Window.geom_eq',
+    'EdgeStop.Window.backward',
+    'EdgeStop.Window.block_hit',
+    'EdgeStop.Window.advice_bound',
+    'EdgeStop.Window.blind_bound',
 }
 def main():
     parser=argparse.ArgumentParser(description=__doc__)

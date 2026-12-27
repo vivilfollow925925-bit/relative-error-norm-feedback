@@ -1,0 +1,80 @@
+\section{The exact deterministic constant for a known gap at small error}
+\label{sec:low}
+
+The preceding lower construction also gives a sharp answer at the
+other end of the error range. Throughout this section assume a
+total length budget $n$, and write $z=\epsilon/d$. We will use a
+different potential to charge each \emph{reported} squared norm.
+For a unit step define $Z=g_i-g_{i+1}$ and $X=g_i-y_i/d$.
+
+\begin{lemma}[A one-step certificate]\label{lem:small}
+Suppose $0<\delta<1$ and
+\begin{equation}\label{eq:radius}
+ (1-\delta)^3\ge 4\delta(1+\delta).
+\end{equation}
+With $t=2d/\epsilon$, every unit step satisfies
+\begin{equation}\label{eq:tstrong}
+ D_i-D_{i+1}+t(G_i-G_{i+1})\ \ge\ (2/d)Q_i .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Adding the two orientations of~\eqref{eq:edgeip} gives
+$\ip Z{y_i}\ge\norm Z^2$. Substitute $g_i=X+y_i/d$ in
+\eqref{eq:ball}. This gives
+$2\delta\ip X{y_i}\ge p\norm X^2$ and $p\ge\delta t^2$
+by~\eqref{eq:radius}. By~\eqref{eq:edgeip}, the slack in
+\eqref{eq:tstrong} is at least
+\begin{align*}
+ &2\ip X{y_i}+2t\ip XZ+(2t/d-2)\ip Z{y_i}+(1-t)\norm Z^2\\
+ &\hspace{6mm}\ge t^2\norm X^2+2t\ip XZ+\norm Z^2\ge0 .
+\end{align*}
+Here $2t/d-2=t$. The scalar inequality in~\eqref{eq:radius} holds
+up to the unique root $\delta_0\simeq0.13968058$ in $(0,1)$.
+\end{proof}
+
+Simply summing~\eqref{eq:tstrong} would introduce the unknown starting
+gradient into the leading term. The following weights remove it.
+\begin{prop}[Finite threshold for an exact gap]\label{prop:small}
+Under~\eqref{eq:radius} with $\delta>0$ put
+\[
+ r=\frac{t}{t+p},\qquad
+ a_i=t(1-r^i),\qquad \lambda_i=1-r^{i+1},\qquad
+ S_n=\sum_{i<n}\lambda_i=n-\frac{a_n}{p}.
+\]
+If $D$ is given, put $T=D/[1+a_n+(2\epsilon^2/d)S_n]$.
+Starting with unit steps, freeze at the first report with
+$Q_i\le\epsilon^2 T$. Then $G_n\le T$.
+\end{prop}
+\begin{proof}
+Take the convex combination with weights $\lambda_i,1-\lambda_i$
+of~\eqref{eq:tstrong} and $D_i-D_{i+1}\ge pG_i$.
+The relations $\lambda_i=(a_i+p)/(t+p)$ and $a_{i+1}=t\lambda_i$
+give, on the uninterrupted unit path,
+\[
+ (2/d)\lambda_i Q_i\le D_i+a_iG_i-D_{i+1}-a_{i+1}G_{i+1}.
+\]
+Now $a_0=0$ and $D_n\ge G_n$. If there is no hit then
+\[
+ D\ge(2/d)\sum_{i<n}\lambda_i Q_i+(1+a_n)G_n
+ \ge(2/d)S_n\epsilon^2T+(1+a_n)G_n .
+\]
+At a hit use $\epsilon^2G_i\le Q_i$. Both alternatives prove the claim.
+\end{proof}
+
+\begin{cor}\label{cor:known}
+For $0<\delta\le\delta_0$,
+\begin{equation}\label{eq:knownconst}
+ \lim_{n\to\infty} n A_n(\delta,1)=\frac{d}{2\epsilon^2}.
+\end{equation}
+\end{cor}
+\begin{proof}
+The upper bound follows from $S_n=n-O_\delta(1)$ in
+Proposition~\ref{prop:small}. With $\rho=1$ the lower bound
+in Proposition~\ref{prop:moderate} is $1/[\epsilon^2(1+z)]$,
+which equals the same number.
+\end{proof}
+
+For example at $\delta=0.1$ the deterministic constant with an
+exact gap is $55/81$. The corresponding private constant is $5/9$.
+The ratio is $d/\epsilon$, even with the exact gap supplied.
+We use $\delta_0$ only as the range of this proof.

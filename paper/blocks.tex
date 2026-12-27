@@ -1,0 +1,151 @@
+\section{The first-order price of missing information at small error}
+\label{sec:blocks}
+
+The initial gap may be unknown. A deterministic rule can estimate the
+scale for its last few decisions from consecutive blocks of reports.
+We quantify the loss to first order in $\delta$. The horizon goes to
+infinity first. The expansion concerns both limiting envelopes, without
+requiring convergence at fixed error.
+
+\begin{theorem}\label{thm:smallwidth}
+For either $C_-$ or $C_+$ defined in Section~\ref{sec:fixed}, uniformly
+in $1\le\rho\le\infty$, as $\delta\downarrow0$,
+\begin{equation}\label{eq:smallwidth}
+ \frac{C_\pm(\delta,\rho)}{d/(2\epsilon^2)}
+ =1+\min\{\tfrac12\log\rho,\,2\delta\}
+       +O\big(\delta^2\log(1/\delta)\big).
+\end{equation}
+In particular the coefficient without scale information is
+$\tfrac12+\tfrac52\delta+O(\delta^2\log(1/\delta))$, compared to
+$\tfrac12+\tfrac32\delta+O(\delta^2)$ with the exact scale.
+\end{theorem}
+
+\subsection{Comparing averages}
+Write $\overline G_{i:j}$ for the mean over indices $i,\ldots,j-1$,
+and similarly for $Q$. Consider a trajectory of unit steps. Set
+$\kappa=1-5\delta^2$, assumed positive in this section.
+
+\begin{lemma}\label{lem:averages}
+On every unit step,
+\begin{equation}\label{eq:stronger}
+ D_i-D_{i+1}\ge Q_i+\kappa G_i-2(G_i-G_{i+1}).
+\end{equation}
+For $1\le m\le N$ and any end $j\ge N$,
+\begin{equation}\label{eq:average}
+ \overline G_{j-m:j}
+ \le \frac{N(m+2)}{m(N+2)}
+       \left(\frac{N+1}{m+1}\right)^{5\delta^2}
+          \overline G_{j-N:j}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $Z=g_i-g_{i+1}$ and $e=y_i-g_i$. By~\eqref{eq:edgeip},
+$D_i-D_{i+1}\ge 2\ip{g_{i+1}}{y_i}+\norm Z^2$.
+Subtract the right side of~\eqref{eq:stronger} from this last lower bound.
+The difference equals
+\[
+ \norm{Z-2e}^2+5\big(\delta^2G_i-\norm e^2\big)
+                 +2\big(\ip Z{y_i}-\norm Z^2\big),
+\]
+which is nonnegative. On a segment $[i,j)$ convexity gives
+\[
+ D_i-D_j\le2\ip{g_i}{\sum_{k=i}^{j-1} y_k}
+      \le(j-i)G_i+\sum_{k=i}^{j-1}Q_k .
+\]
+Summing~\eqref{eq:stronger} and cancelling the common reports gives
+$\kappa\sum_{k=i}^{j-1}G_k\le(j-i+2)G_i$.
+For the sum $B_l$ of the last $l$ values ending just before $j$,
+this means $B_{l-1}\le(1-\kappa/(l+2))B_l$. Multiply from $m+1$ to
+$N$. Use
+\[
+ 1-\frac{\kappa}{l+2}=\frac{l+1}{l+2}
+   \left(1+\frac{5\delta^2}{l+1}\right),\qquad
+ \sum_{l=m+1}^N\frac1{l+1}\le\log\frac{N+1}{m+1}.
+\]
+Division by the block lengths gives~\eqref{eq:average}.
+\end{proof}
+
+\subsection{A finite rule}
+Fix integers $m,l\ge1$ and $K\ge2$ with $N_0=n-Km-l>0$.
+Use the last $Km$ reports as $K$ adjacent blocks of size $m$.
+Choose $R>1$ and put
+\begin{align}
+ V&=(1+2/m)\left(\frac{n+1}{m+1}\right)^{5\delta^2},\qquad
+ W=1+\frac{2}{pl},\qquad
+ \xi=\frac{\kappa}{d^2 V},\nonumber\\
+ T&=\frac{RW}{N_0}\min\left\{
+       \frac{1}{\xi+R/\rho},\frac{d^2 V}{\epsilon^2+\kappa}\right\}.
+       \label{eq:thresholdblocks}
+\end{align}
+Here $R/\infty=0$. Take unit steps until the first of these events
+and then use only zeros.
+\begin{enumerate}[label=(\roman*)]
+\item If an interval is given, stop at any index with $Q_i\le T d_0$.
+\item From the start of the second block, stop if $Q_i$ is at most
+$R$ times the mean of the squared norms $Q$ in the preceding complete block.
+\end{enumerate}
+Rule (i) is active even before the blocks and takes precedence in a tie.
+Neither $D$ nor an
+unreported gradient is needed to run the tests.
+
+\begin{prop}\label{prop:smallblocks}
+If
+\begin{equation}\label{eq:blockcond}
+ \frac{K(1-R^{-1})}{1-R^{-K}}>
+ z^{-2}(1+2/m)\left(\frac{Km+1}{m+1}\right)^{5\delta^2},
+\end{equation}
+the rule gives $G_n/D\le T/\epsilon^2$.
+\end{prop}
+\begin{proof}
+If no test succeeds, the block means grow by factors greater than $R$.
+The last mean is positive and its ratio to the pooled mean is at
+least the left side of~\eqref{eq:blockcond}, by summing a geometric series.
+But $\epsilon^2G_i\le Q_i\le d^2G_i$ and~\eqref{eq:average} with
+$N=Km$ give the opposite upper bound, a contradiction.
+
+A hit of (i) suffices since $d_0\le D$. Suppose (ii) gives the first
+hit. Let $q$ be the preceding block mean and let $j$ be the exclusive
+end of that block. Choose $s<l$ minimizing $G_s$. The basic descent
+bound gives $G_s\le D/(pl)$ and $D_s\le D$. Thus
+\begin{equation}\label{eq:bd}
+ WD\ge\sum_{k=s}^{j-1}Q_k+\kappa\sum_{k=s}^{j-1}G_k,\qquad
+ \sum_{k=s}^{j-1}G_k\ge\frac{N_0 q}{d^2 V}.
+\end{equation}
+The first inequality follows by telescoping~\eqref{eq:stronger}.
+The second uses~\eqref{eq:average} with $N=j-s\ge N_0$ and $N\ge m$.
+Using $Q_k\ge\epsilon^2G_k$ on the first sum gives
+$Rq\le RW Dd^2V/[N_0(\epsilon^2+\kappa)]$. This suffices if
+the second entry in the minimum defines $T$.
+
+Otherwise the first entry is smaller, which requires a finite interval.
+Test (i) has failed at all earlier indices, so the first sum in
+\eqref{eq:bd} is at least $N_0 T d_0\ge N_0 TD/\rho$. Consequently
+$Rq\le(R/\xi)(W/N_0-T/\rho)D=TD$. In both cases $Q_i\le TD$ at the hit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:smallwidth}]
+For each sufficiently small fixed $\delta$ take
+$K=\lceil\delta^{-2}\rceil$, $m=\lfloor\delta^4 n\rfloor$,
+$l=\lfloor\sqrt n\rfloor$ and $R=1+\delta^2$.
+For all sufficiently large $n$ the conditions above hold.
+Indeed, as $n\to\infty$ and then $\delta\downarrow0$,
+the two sides of~\eqref{eq:blockcond} tend to $(1-\e^{-1})^{-1}$
+and one, respectively. Also $W\to1$, $N_0/n\to 1-K\delta^4$
+and $V\to\delta^{-20\delta^2}$. Therefore uniformly in $\rho$,
+\[
+ \epsilon^2 C_+
+ \le \min\left\{\frac{1}{d^{-2}+1/\rho},
+                  \frac{d^2}{1+\epsilon^2}\right\}
+      +O\big(\delta^2\log(1/\delta)\big).
+\]
+Let $u=\min\{\log\rho,\,2\log(1/z)\}$. The minimum equals
+$1/(d^{-2}+\e^{-u})$. Multiplying it by $2/d$ gives
+$1+u/2+O(\delta^2)$ since $0\le u=O(\delta)$.
+Proposition~\ref{prop:moderate} gives the complementary inequality
+\[
+ \frac{2\epsilon^2}{d} C_-\ge
+ 1+\frac{1-\exp(-\epsilon u/2)}{z}=1+u/2+O(\delta^2).
+\]
+Finally $\log(1/z)=2\delta+O(\delta^3)$. All estimates are uniform
+even when the interval changes with the error level.
+\end{proof}

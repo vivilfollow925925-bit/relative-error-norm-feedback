@@ -1,7 +1,7 @@
 {
   "version": "Lean (version 4.11.0, x86_64-w64-windows-gnu, commit ec3042d94bd1, Release)",
   "mathlib": "20c73142afa995ac9c8fb80a9bb585a55ca38308",
-  "result": "PASS. 9 modules, 63 distinct declarations audited.",
+  "result": "PASS. 15 modules, 92 distinct declarations audited.",
   "files": [
     {
       "file": "lean/Objective.lean",
@@ -366,6 +366,187 @@
           "Quot.sound"
         ],
         "Ramp.intervalQuadrature": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "file": "lean/EdgeStop.lean",
+      "sha256": "8c98ae61b5ecdbeb05f26bcb9c5605ef682fd758d52684c57f512de33a6b265c",
+      "axiom_reports": {
+        "EdgeStop.adjacent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "EdgeStop.budget": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "EdgeStop.distribution": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "EdgeStop.cut_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "EdgeStop.Oracle.endpoint": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "EdgeStop.guarantee": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "file": "lean/EdgeFlat.lean",
+      "sha256": "fc4c83eda2ba7ed573b5a9019ed5d2438171f74c5f19cf2e465033843d3307a4",
+      "axiom_reports": {
+        "EdgeStop.Flat.gradient": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "EdgeStop.Flat.properties": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "EdgeStop.Flat.relative": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "EdgeStop.Flat.path": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "EdgeStop.Flat.score": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "file": "lean/Small.lean",
+      "sha256": "5b223f197b15100813829626da81d5484ed4bc34e5cfa350b871f70a32d93cef",
+      "axiom_reports": {
+        "EdgeStop.Small.parameters": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "EdgeStop.Small.recenter": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "EdgeStop.Small.charge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "file": "lean/SmallStop.lean",
+      "sha256": "33c88a328fba8484e0d5100bfcbd295aeb8d2bef5ea8134d734abe12007e6515",
+      "axiom_reports": {
+        "EdgeStop.Small.range": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "EdgeStop.Small.mass_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "EdgeStop.Small.combine": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "EdgeStop.Small.bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "EdgeStop.Small.guarantee": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "file": "lean/Window.lean",
+      "sha256": "b685628378d1c048b7e27c9329f0d2c80f8e64468d6d24f12407433e49ff6109",
+      "axiom_reports": {
+        "EdgeStop.Window.increment": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "EdgeStop.Window.segment": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "EdgeStop.Window.control": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "EdgeStop.Window.product": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "EdgeStop.Window.tail": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "file": "lean/BlockStop.lean",
+      "sha256": "e309c4a3a814c7796e8faa31db5a51f26becf26aed93786bd28834bfac4918b9",
+      "axiom_reports": {
+        "EdgeStop.Window.geom_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "EdgeStop.Window.backward": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "EdgeStop.Window.block_hit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "EdgeStop.Window.advice_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "EdgeStop.Window.blind_bound": [
           "propext",
           "Classical.choice",
           "Quot.sound"

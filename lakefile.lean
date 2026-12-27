@@ -9,4 +9,4 @@ require mathlib from git
 @[default_target]
 lean_lib NormFeedback where
   srcDir := "lean"
-  roots := #[`PrivateStop, `Advice, `FreePlane, `Ramp]
+  roots := #[`PrivateStop, `Advice, `FreePlane, `Ramp, `EdgeFlat, `SmallStop, `BlockStop]

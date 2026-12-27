@@ -1,0 +1,79 @@
+\section{Exact private stopping}\label{sec:edge}
+A private choice of prefix can attain the plateau bound exactly. A
+useful variant allows the error radii and the permitted step lengths
+to vary with the query. Suppose these bounds are known before the run.
+
+\begin{prop}[Different error radii]\label{prop:varied}
+For $0\le\delta_i\le1$, let $\mathcal H\subset[0,\infty)^n$ be a set of
+allowed step lists, containing every prefix of each of its members
+padded by zeros. Assume
+\[
+ U=\sup_{h\in\mathcal H}\sum_{i<n}h_i(1-\delta_i)
+\]
+is finite and is attained by a list $\hat h$ with all entries at most one.
+The minimax expected score with private randomness and pathwise
+feasibility in $\mathcal H$ is exactly $1/(1+2U)$. This holds with
+any amount of initial gap information. One need only draw a prefix of
+$\hat h$ before seeing the first report.
+\end{prop}
+
+\begin{proof}
+The smooth convex interpolation inequality is
+\begin{equation}\label{eq:edgeip}
+ 2(f(x)-f(z))\ge2\ip{\grad f(z)}{x-z}
+             +\norm{\grad f(x)-\grad f(z)}^2 .
+\end{equation}
+Indeed, subtract the tangent plane at $z$ and apply one unit gradient
+step from $x$ to the resulting nonnegative function. Consider the
+uninterrupted trajectory for $\hat h$. Write $e_i=y_i-g_i$,
+$h=\hat h_i$ and $w_i=h(1-\delta_i)$. Then
+\begin{align}
+ D_i-D_{i+1}
+ &\ge (1-h)\norm{g_i-g_{i+1}}^2
+       +h(G_i+G_{i+1}+2\ip{g_{i+1}}{e_i})\nonumber\\
+ &\ge w_i(G_i+G_{i+1}).\label{eq:edge}
+\end{align}
+The second line uses $2\abs{\ip{g_{i+1}}{e_i}}\le
+\delta_i(G_i+G_{i+1})$ and $0\le h\le1$. With
+$D_i=2(f(x_i)-f_*)$, a final exact descent estimate gives
+\begin{equation}\label{eq:edgecert}
+ G_n+\sum_{i<n}w_i(G_i+G_{i+1})\le D.
+\end{equation}
+
+Set $w_{-1}=w_n=0$. Draw $J\in\{0,\ldots,n\}$ with
+\begin{equation}\label{eq:edgelaw}
+ \PP(J=j)=\frac{\one_{\{j=n\}}+w_{j-1}+w_j}{1+2U}.
+\end{equation}
+Execute the first $J$ entries of $\hat h$ and then take zero steps.
+Condition on the instance and the entire oracle tape. Until time
+$J$, the oracle sees the same past as on the uninterrupted trajectory.
+The position reached at index $J$ is identical, and later reports
+cannot change that position. The list is feasible on every history.
+Equation~\eqref{eq:edgecert} gives the upper bound.
+
+For the opposite inequality take the scalar function with derivative
+$\min\{b,x\}$ and value zero at zero, with $b>0$. Its minimum is zero.
+Start at $b(1+U)$ and report $(1-\delta_i)g_i$. On every feasible path
+the accumulated displacement is at most $bU$, by induction using
+nonnegativity. Every true gradient equals $b$, including the last.
+The score is $b^2/[b^2(1+2U)]$. Any prescribed $D>0$ is obtained by
+choosing $b^2=D/(1+2U)$. This example also works if step decisions have
+more information than the reported norms.
+\end{proof}
+
+\topic{Consequences}
+For a common error radius and $\sum h_i\le H\le n$ take all
+$\hat h_i=H/n$. Other feasible lists may contain entries above one.
+This proves Theorem~\ref{thm:random}, including zero budget.
+With individual caps $u_i\le1$ and a total budget, allocate as much
+length as possible to smaller error radii first. For $\delta=1/2$,
+$n=H=100$, the start has weight $1/2$, the 99 interior points weight
+one each, and the endpoint weight $3/2$. The worst expectation is
+$1/101$. Returning the best point retrospectively is unnecessary.
+
+The restriction on the maximizing list matters for this argument.
+The coefficient of $\norm{g_i-g_{i+1}}^2$ in~\eqref{eq:edge} can be
+negative for larger steps. Without convexity, a different unit-step
+estimate $D_i-D_{i+1}\ge (1-\delta^2)G_i$ still gives a private upper
+bound $1/[1+n(1-\delta^2)]$ by putting weight $1-\delta^2$ on each
+index before the end and weight one on the endpoint.

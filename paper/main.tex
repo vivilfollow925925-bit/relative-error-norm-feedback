@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \input{../eureka.tex}
 \newcommand{\shorttitle}{Norm feedback under relative gradient error}
-\newcommand{\seriesname}{Optimization IV}
+\newcommand{\seriesname}{Optimization IV, second version}
 \newcommand{\grad}{\nabla}
 \newcommand{\e}{\mathrm e}
 \hypersetup{pdftitle={The price of missing the initial gap in gradient descent with norm feedback}}
@@ -23,7 +23,11 @@ knowing no scale, the leading numerators are $4$ and
 $8\log(1/\epsilon)$. The upper bound uses a stopping test with an
 accumulating threshold. The lower bound realizes a sequence of prescribed
 norms by a planar motion followed by a path of increasing gradient norm.
-Private random stopping has a different rate in expectation.
+At small positive error, taking the horizon limit first, we find
+the exact deterministic constant when the gap is known and the
+first-order cost of losing that information. With private random
+stopping, the minimax expectation is exactly $1/(1+2n\epsilon)$
+at every horizon and error level.
 \end{summary}
 
 \section{How much is an initial scale worth?}
@@ -42,7 +46,7 @@ and score are
  g_i&=\nabla f(x_i),\qquad \norm{y_i-g_i}\le\delta\norm{g_i},\qquad
  x_{i+1}=x_i-h_i y_i,\quad 0\le i<n,\label{eq:dyn}\\
  G_i&=\norm{g_i}^2,\qquad Q_i=\norm{y_i}^2,\qquad
- D=2(f(x_0)-f_*),\qquad \text{score}=G_n/D.\label{eq:score}
+ D_i=2(f(x_i)-f_*),\quad D=D_0,\qquad \text{score}=G_n/D.\label{eq:score}
 \end{align}
 In original units the step multiplier is $h_i/L$ and the score is $\norm{\nabla f(x_n)}^2/[2L(f(x_0)-f_*)]$.
 Put $n\ge1$, $0\le\delta<1$ and
@@ -111,37 +115,29 @@ relative terms. For a fixed error level the leading constant as
 $n\to\infty$ is a different question.
 
 \begin{theorem}[Private stopping]\label{thm:random}
-Under the budget, allow private randomness and measure the expected
-score. Take measurable rules and oracles. The instance and oracle tape are
-independent of the private seed. The oracle may use past actions but
-cannot see the seed or future decisions.
-For every amount of initial information the minimax value $A_n^{\rm rand}$
-obeys
+Under a pathwise budget $0\le H\le n$, allow private randomness and
+measure the expected score. Take measurable rules and oracles. The
+instance and oracle tape are independent of the private seed. The oracle
+may use past actions but cannot see the seed or future decisions.
+For every amount of initial information the exact minimax value is
 \begin{equation}\label{eq:rand}
- \frac1{1+2n\epsilon}\le A_n^{\rm rand}\le\frac1{1+np}.
+ A_{n,H}^{\rm rand}(\delta,\rho)=\frac1{1+2H\epsilon}.
 \end{equation}
-Thus $A_n^{\rm rand}\sim (1+2n\epsilon)^{-1}$ as $\delta\uparrow1$
-uniformly over all horizons. A random list selected before the first
-query suffices for the upper bound.
+One random list selected before the first query suffices.
 \end{theorem}
 
-\begin{proof}
-The lower example is a one-dimensional function with derivative
-$\min\{1,\max\{0,x\}\}$, minimum zero and start $1+n\epsilon$. Report
-$\epsilon$ at every step. The budget keeps all iterates on the part
-with derivative one and $D=1+2n\epsilon$. This example works even if
-$D$ is given exactly, and may be dilated to any desired gap.
-
-For the upper bound consider the uninterrupted trajectory of $n$ unit
-steps. The error ball and smoothness imply $2(f_i-f_{i+1})\ge pG_i$,
-where $f_i=f(x_i)$, and $G_n\le2(f_n-f_*)$. Thus
-$p\sum_{i<n}G_i+G_n\le D$. Choose a private $J$ with weight $p$
-on each index $0,\dots,n-1$ and weight one on $n$, normalized by
-$1+np$. Take $J$ unit steps followed by zeros. Conditional on the
-oracle's random tape, the path to $x_J$ agrees with the corresponding
-prefix of the uninterrupted path. Taking the weighted mean proves the
-upper bound. The ratio of the two bounds is at most $2/d$.
-\end{proof}
+\topic{Small errors}
+For a fixed $0<\delta<1$, let $C_-,C_+$ be the lower and upper
+limits of $nA_n(\delta,\rho)$ as $n\to\infty$. When $\rho=1$,
+both equal $d/(2\epsilon^2)$ for $(1-\delta)^3\ge4\delta(1+\delta)$.
+As $\delta\downarrow0$, the factor by which the constant increases
+under partial information is
+\[
+ 1+\min\{\tfrac12\log\rho,2\delta\}
+   +O\big(\delta^2\log(1/\delta)\big)
+\]
+uniformly in $\rho$, separately for each limiting envelope. See
+Corollary~\ref{cor:known} and Theorem~\ref{thm:smallwidth}.
 
 \subsection{Relation to prior work and proof outline}
 Fakhry~\cite[Theorem 1 and Section 1.1]{fakhry} gave a separation between
@@ -152,8 +148,9 @@ gap. In our notation the feedback bounds there, for $n\ge2$, are
 \]
 The paper asks for the optimal feedback constant. Our results determine
 the simultaneous high-error and large-horizon behavior, including the
-coefficient 8 when the gap is unknown. They leave the exact constant
-at each fixed error level open. The prescribed-list exponent and a
+coefficient 8 when the gap is unknown. For small errors we also determine the first-order price of missing the gap.
+The exact deterministic constant with no initial scale at fixed positive
+error remains open. The prescribed-list exponent and a
 comparison of different scores with common initial bounds appear in
 the companion work~\cite{companion}. In that problem, making the gap
 an upper bound and changing the denominator can change what the scalar
@@ -178,12 +175,21 @@ A family of capped coordinates then amplifies the true gradient near
 the end. We make this path finite by exact quadrature. The final
 construction also permits an exact initial gap.
 
+\topic{Version history}
+This version replaces the private bounds in the first
+preprint~\cite{first} by an exact finite formula, and adds the
+small-error results for deterministic rules. The large-error
+construction is retained.
+
+\input{private}
 \input{upper}
 \input{prefix}
 \input{ramp}
 \input{lower}
 \input{limits}
 \input{fixed}
+\input{known}
+\input{blocks}
 \input{checks}
 \begin{thebibliography}{12}\small
 \bibitem{div} M. Divilkovskiy. Adaptive Gradient Descent Breaks the Silver Rate. \arxiv{2612.38130}.
@@ -194,5 +200,6 @@ construction also permits an exact initial gap.
 \bibitem{empirical} P. Vernimmen and F. Glineur. Empirical and computer-aided robustness analysis of long-step and accelerated methods in smooth convex optimization. \arxiv{2506.09730}.
 \bibitem{zhao} J. Zhao. A Two-Dimensional Extremizer for Relatively Inexact Gradient Descent. \arxiv{2610.00156}.
 \bibitem{companion} \href{https://github.com/vivilfollow925925-bit/relative-error-feedback/releases/tag/v2.0.0}{When does feedback help gradient descent with relative errors?} Companion preprint, version 2, 27 December 2026.
+\bibitem{first} \href{https://github.com/vivilfollow925925-bit/relative-error-norm-feedback/releases/tag/v1.0.0}{The price of missing the initial gap in gradient descent with norm feedback}. First version, 27 December 2026.
 \end{thebibliography}
 \end{document}
